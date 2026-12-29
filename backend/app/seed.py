@@ -2,7 +2,7 @@
 import logging
 import secrets
 
-from sqlalchemy import select, text
+from sqlalchemy import func, select, text
 from sqlalchemy.orm import Session
 
 from .config import get_settings
@@ -32,7 +32,7 @@ DEFAULT_SETTINGS = {
     "map_embed_query": "Hosur, Hubballi, Karnataka 580021",
     "hiring_banner": "Python, React and Android developers, and Network Engineers",
     "stat_years": "3+",
-    "stat_products": "9",
+    "stat_products": "11",
     "stat_clients": "25+",
     "stat_support": "24x7",
     "linkedin": "",
@@ -119,6 +119,28 @@ PRODUCTS = [
      "streamlines administration and resource allocation, improves care quality and reduces errors.",
      "OPD / IPD registration\nAppointments\nBilling & insurance\nPharmacy & lab\nMIS reports",
      "Hospitals, Clinics, Diagnostic centres"),
+    ("Logistics & Inventory Management", "logistics-inventory-management", "lims.webp",
+     "Stock, warehouses, purchasing, dispatch and shipment tracking — with barcode and QR.",
+     "The Logistics and Inventory Management System (LIMS) runs your complete supply chain in one place: "
+     "purchase indents and RFQs, material receipt with attached documents, multi-warehouse stock, batch and "
+     "serial tracking, dispatch and delivery tracking with carrier integration. Barcode and QR labels speed up "
+     "every movement, while GST quotations and tax invoices, alerts and management dashboards give you control "
+     "over costs and stock levels.",
+     "Multi-warehouse stock with bin locations\nBarcode & QR labelling and scanning\nBatch, serial & expiry tracking\n"
+     "Purchase indents, RFQs & purchase orders\nMaterial receipt with document attachments\n"
+     "Dispatch, shipment & carrier tracking\nGST quotations & tax invoices\nReorder alerts & notifications\n"
+     "Management dashboards & reports",
+     "Manufacturing, Logistics, Distributors, Retail"),
+    ("EstateFlow – Real Estate Operations", "estateflow", "estateflow.webp",
+     "Projects, plots, bookings, payments and customers for real estate developers.",
+     "EstateFlow manages real estate operations end to end: projects and layouts, plot and unit inventory, "
+     "customer enquiries and site visits, bookings (including multiple plots per customer), payment schedules "
+     "and receipts, and approvals. Customers and field staff get a mobile app, while SMS, WhatsApp and email "
+     "keep everyone informed and management dashboards show sales and collections at a glance.",
+     "Projects, layouts & plot inventory\nLead, enquiry & site-visit tracking\nBookings with multiple plots per customer\n"
+     "Payment schedules, receipts & dues\nRole-based approvals\nSMS, WhatsApp & email notifications\n"
+     "Mobile app for staff and customers\nOffers & discounts banner\nManagement dashboards & reports",
+     "Real estate developers, Builders, Property dealers"),
 ]
 
 JOBS = [
@@ -182,10 +204,21 @@ def seed_content(db: Session) -> None:
         for i, (t, icon, d) in enumerate(SERVICES):
             db.add(Service(title=t, icon=icon, description=d, sort_order=i))
 
-    if not db.scalar(select(Product.id).limit(1)):
-        for i, (name, slug, img, short, desc, feats, ind) in enumerate(PRODUCTS):
-            db.add(Product(name=name, slug=slug, image=f"/assets/img/products/{img}", short_desc=short,
-                           description=desc, features=feats, industries=ind, sort_order=i))
+    # Add newly introduced products to existing installations without replacing edits.
+    existing_products = set(db.scalars(select(Product.slug)))
+    next_order = (db.scalar(select(func.max(Product.sort_order))) or 0) + 1
+    added_products = 0
+    for name, slug, img, short, desc, feats, ind in PRODUCTS:
+        if slug in existing_products:
+            continue
+        db.add(Product(name=name, slug=slug, image=f"/assets/img/products/{img}", short_desc=short,
+                       description=desc, features=feats, industries=ind, sort_order=next_order))
+        next_order += 1
+        added_products += 1
+    if added_products and existing_products:
+        stat = db.get(SiteSetting, "stat_products")
+        if stat and stat.value.isdigit():
+            stat.value = str(db.scalar(select(func.count()).select_from(Product).where(Product.is_active)) + added_products)
 
     if not db.scalar(select(Job.id).limit(1)):
         for slug, title, exp, skills in JOBS:
