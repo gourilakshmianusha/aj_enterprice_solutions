@@ -1,10 +1,13 @@
 """Application settings, read from environment variables or a .env file."""
 from functools import lru_cache
+import os
 from pathlib import Path
 
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 BASE_DIR = Path(__file__).resolve().parents[2]  # project root (ajes-website/)
+ON_VERCEL = os.environ.get("VERCEL") == "1"
+RUNTIME_DATA_DIR = Path("/tmp") if ON_VERCEL else BASE_DIR
 
 
 class Settings(BaseSettings):
@@ -16,7 +19,9 @@ class Settings(BaseSettings):
 
     # Default: SQLite file in the project folder (no install needed).
     # PostgreSQL: postgresql+psycopg://user:password@localhost:5432/ajes
-    database_url: str = f"sqlite:///{(BASE_DIR / 'ajes.db').as_posix()}"
+    # Vercel's source bundle is read-only. SQLite in /tmp lets the function
+    # start when no external database is configured, though it is ephemeral.
+    database_url: str = f"sqlite:///{(RUNTIME_DATA_DIR / 'ajes.db').as_posix()}"
 
     # Security
     secret_key: str = "CHANGE-ME-dev-only-secret-key-at-least-32-chars"
@@ -31,7 +36,9 @@ class Settings(BaseSettings):
     admin_password: str = ""  # empty -> a random one is generated and printed once
 
     # Uploads
-    upload_dir: Path = BASE_DIR / "uploads"
+    # Uploaded files on Vercel are also ephemeral. Set UPLOAD_DIR and use a
+    # persistent object store for production uploads.
+    upload_dir: Path = RUNTIME_DATA_DIR / "uploads"
     max_resume_mb: int = 5
     max_image_mb: int = 8
 

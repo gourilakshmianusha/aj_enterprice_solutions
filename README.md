@@ -189,6 +189,23 @@ Change `aajes.com` in `deploy/nginx.conf` and `SITE_URL` to your real domain.
 
 ---
 
+## Deploy on Vercel
+
+The project root contains a Vercel entry point in `pyproject.toml`. In the Vercel project settings, set the Root Directory to the repository root and add these environment variables:
+
+- `ENVIRONMENT=production`
+- `SECRET_KEY` set to a random value of at least 32 characters
+- `SITE_URL=https://aj-enterprice-solutions.vercel.app`
+- `COOKIE_SECURE=true`
+- `DATABASE_URL` set to a persistent PostgreSQL connection string for production data
+- `ADMIN_PASSWORD` set to a strong initial admin password
+
+Vercel's filesystem is temporary. If `DATABASE_URL` is missing, the app uses SQLite under `/tmp` so it can start, but submitted forms and admin changes will disappear when the function instance is recycled. Use PostgreSQL for persistent data. Uploads also need persistent object storage for production because Vercel's `/tmp` upload directory is temporary.
+
+After saving the settings, redeploy the project from Vercel so the new entry point and environment variables are applied.
+
+---
+
 ## 7. Importing data from the old MySQL database
 
 ```bash
