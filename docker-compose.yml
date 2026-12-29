@@ -1,0 +1,32 @@
+# Quick start:  copy .env.example to .env, set SECRET_KEY and DB_PASSWORD, then:  docker compose up -d --build
+# Site: http://localhost:8080   Admin: http://localhost:8080/admin/
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ajes
+      POSTGRES_USER: ajes
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?set DB_PASSWORD in .env}
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ajes -d ajes"]
+      interval: 5s
+      retries: 10
+
+  app:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql+psycopg://ajes:${DB_PASSWORD}@db:5432/ajes
+      UPLOAD_DIR: /data/uploads
+      SERVE_FRONTEND: "true"
+    volumes: [uploads:/data/uploads]
+    depends_on:
+      db: { condition: service_healthy }
+    ports: ["127.0.0.1:8080:8000"]   # put nginx/Caddy with HTTPS in front for production
+
+volumes:
+  pgdata:
+  uploads:

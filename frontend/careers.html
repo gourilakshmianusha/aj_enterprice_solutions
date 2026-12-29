@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Careers | AJ Enterprise Solutions</title>
+<meta name="description" content="Join AJ Enterprise Solutions in Hubballi — software engineer, team leader and developer openings.">
+<meta property="og:title" content="Careers | AJ Enterprise Solutions">
+<meta property="og:description" content="Join AJ Enterprise Solutions in Hubballi — software engineer, team leader and developer openings.">
+<meta property="og:image" content="/assets/img/logo.png">
+<meta name="theme-color" content="#0c2340">
+<link rel="icon" href="/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/site.css">
+<script src="/assets/js/site.js" defer></script>
+</head>
+<body data-page="careers">
+<a class="skip" href="#main">Skip to content</a>
+<div id="site-header"></div>
+<main id="main">
+<section class="page-hero"><div class="wrap">
+  <div class="crumbs"><a href="index.html">Home</a> / <span>Careers</span></div>
+  <h1>We're hiring! Join our team</h1>
+  <p>Openings for <span data-setting="hiring_banner"></span>. Explore roles below and apply with your resume.</p>
+</div></section>
+
+<section class="section"><div class="wrap">
+  <div class="section-head"><span class="eyebrow">Open positions</span><h2>Current openings</h2></div>
+  <div id="job-list"><div class="skeleton" style="min-height:90px"></div></div>
+</div></section>
+<section class="section alt" id="apply"><div class="wrap grid-2" style="align-items:start">
+  <div><span class="eyebrow">Apply now</span><h2>Start your journey with us</h2>
+    <p class="lead">Interested in a role as Software Engineer, Team Leader or System Architect? Fill in the form and attach your resume.</p>
+    <p class="muted">We review every application. If your profile matches, our HR team will contact you to schedule an interview.</p></div>
+  <form id="apply-form" class="form-card" novalidate>
+    <div class="form-grid">
+      <div class="field full"><label for="f-job_id">Position</label><select id="f-job_id" name="job_id"></select><div class="err"></div></div>
+      <div class="field"><label for="f-name">Full name <span class="req">*</span></label><input id="f-name" name="name" type="text" placeholder="" required autocomplete="name" maxlength="120"><div class="err"></div></div>
+      <div class="field"><label for="f-phone">Phone number <span class="req">*</span></label><input id="f-phone" name="phone" type="tel" placeholder="" required autocomplete="tel"><div class="err"></div></div>
+      <div class="field"><label for="f-email">Email <span class="req">*</span></label><input id="f-email" name="email" type="email" placeholder="" required autocomplete="email"><div class="err"></div></div>
+      <div class="field"><label for="f-experience_years">Experience (years)</label><input id="f-experience_years" name="experience_years" type="text" placeholder="" maxlength="20" placeholder="e.g. 2"><div class="err"></div></div>
+      <div class="field full"><label for="f-linkedin">LinkedIn / portfolio URL</label><input id="f-linkedin" name="linkedin" type="url" placeholder="https://"><div class="err"></div></div>
+      <div class="field full"><label>Resume <span class="req">*</span></label>
+        <div class="dropzone" id="dropzone" tabindex="0" role="button"><input type="file" id="resume" name="resume" accept=".pdf,.doc,.docx" required>
+          <div id="resume-label"><b>Click to upload</b> or drag &amp; drop — PDF, DOC or DOCX, max 5 MB</div></div><div class="err"></div></div>
+      <div class="field full"><label for="f-cover_note">Cover note</label><textarea id="f-cover_note" name="cover_note" placeholder="Tell us briefly about yourself…" maxlength="4000"></textarea><div class="err"></div></div>
+      <div class="field full"><label class="consent"><input type="checkbox" name="consent" required> <span>I agree that AJ Enterprise Solutions may store these details to respond to my request, as per the <a href="privacy.html" target="_blank">Privacy Policy</a>.</span></label><div class="err"></div></div>
+    </div>
+    <div class="hp" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off"></label></div>
+    <button class="btn btn-primary" type="submit" style="margin-top:18px">Submit application</button>
+    <div class="form-msg" role="status" aria-live="polite"></div>
+  </form>
+</div></section>
+</main>
+<div id="site-footer"></div>
+</body>
+</html>

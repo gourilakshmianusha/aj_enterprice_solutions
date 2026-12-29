@@ -1,0 +1,28 @@
+# /etc/systemd/system/ajes-website.service
+#   systemctl daemon-reload && systemctl enable --now ajes-website
+[Unit]
+Description=AJES website API (FastAPI + Gunicorn)
+After=network.target postgresql.service
+Requires=postgresql.service
+
+[Service]
+User=ajes
+Group=ajes
+WorkingDirectory=/opt/ajes-website/backend
+EnvironmentFile=/opt/ajes-website/.env
+ExecStart=/opt/ajes-website/venv/bin/gunicorn app.main:app \
+    -k uvicorn.workers.UvicornWorker -w 2 -b 127.0.0.1:8000 \
+    --forwarded-allow-ips=127.0.0.1 --no-control-socket --access-logfile - --timeout 60
+Restart=always
+RestartSec=3
+
+# Hardening
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/ajes-website
+CapabilityBoundingSet=
+
+[Install]
+WantedBy=multi-user.target

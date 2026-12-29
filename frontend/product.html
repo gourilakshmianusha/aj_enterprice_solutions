@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Product | AJ Enterprise Solutions</title>
+<meta name="description" content="Product details">
+<meta property="og:title" content="Product | AJ Enterprise Solutions">
+<meta property="og:description" content="Product details">
+<meta property="og:image" content="/assets/img/logo.png">
+<meta name="theme-color" content="#0c2340">
+<link rel="icon" href="/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/site.css">
+<script src="/assets/js/site.js" defer></script>
+</head>
+<body data-page="product">
+<a class="skip" href="#main">Skip to content</a>
+<div id="site-header"></div>
+<main id="main">
+<section class="page-hero"><div class="wrap">
+  <div class="crumbs"><a href="index.html">Home</a> / <a href="products.html">Products</a> / <span id="p-crumb">Product</span></div>
+  <h1 id="p-name">Product</h1>
+  <p id="p-short"></p>
+</div></section>
+
+<section class="section"><div class="wrap" id="product"><div class="skeleton"></div></div></section>
+<section class="section alt" id="book"><div class="wrap grid-2" style="align-items:start">
+  <div><span class="eyebrow">Free demo</span><h2>See it working with your data</h2>
+    <p class="lead">Pick a date and time that suits you. A product specialist will walk you through the features and answer your questions — online or at your office in and around Hubballi.</p></div>
+  <div><form id="demo-form" class="form-card" novalidate>
+  <div class="form-grid">
+    <div class="field full"><label for="f-product_id">Product <span class="req">*</span></label><select id="f-product_id" name="product_id" required></select><div class="err"></div></div>
+    <div class="field"><label for="f-name">Full name <span class="req">*</span></label><input id="f-name" name="name" type="text" placeholder="" required autocomplete="name" maxlength="120"><div class="err"></div></div>
+    <div class="field"><label for="f-company">Company / Organisation</label><input id="f-company" name="company" type="text" placeholder="" autocomplete="organization" maxlength="160"><div class="err"></div></div>
+    <div class="field"><label for="f-email">Email <span class="req">*</span></label><input id="f-email" name="email" type="email" placeholder="" required autocomplete="email"><div class="err"></div></div>
+    <div class="field"><label for="f-phone">Phone number <span class="req">*</span></label><input id="f-phone" name="phone" type="tel" placeholder="+91 98xxx xxxxx" required autocomplete="tel"><div class="err"></div></div>
+    <div class="field"><label for="f-preferred_date">Preferred date</label><input id="f-preferred_date" name="preferred_date" type="date" placeholder=""><div class="err"></div></div>
+    <div class="field"><label>Preferred time</label><div class="slots"><label><input type="radio" name="preferred_slot" value="Morning (10–12)" checked><span>Morning (10–12)</span></label><label><input type="radio" name="preferred_slot" value="Afternoon (12–3)"><span>Afternoon (12–3)</span></label><label><input type="radio" name="preferred_slot" value="Evening (3–6)"><span>Evening (3–6)</span></label></div></div>
+    <div class="field full"><label for="f-message">Anything we should prepare?</label><textarea id="f-message" name="message" placeholder="Number of users, current process, specific modules…" maxlength="4000"></textarea><div class="err"></div></div>
+    <div class="field full"><label class="consent"><input type="checkbox" name="consent" required> <span>I agree that AJ Enterprise Solutions may store these details to respond to my request, as per the <a href="privacy.html" target="_blank">Privacy Policy</a>.</span></label><div class="err"></div></div>
+  </div>
+  <div class="hp" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off"></label></div>
+  <button class="btn btn-primary" type="submit" style="margin-top:18px">Book my demo</button>
+  <div class="form-msg" role="status" aria-live="polite"></div>
+</form></div>
+</div></section>
+<section class="section"><div class="wrap"><div class="section-head"><span class="eyebrow">More products</span><h2>You may also like</h2></div><div class="grid-3" id="related"></div></div></section>
+</main>
+<div id="site-footer"></div>
+</body>
+</html>

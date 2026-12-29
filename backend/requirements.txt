@@ -1,0 +1,14 @@
+# Tested with Python 3.11–3.13 and PostgreSQL 14–16
+fastapi==0.165.1
+opentelemetry-api==1.45.0      # required by fastapi telemetry; older versions crash with "get_logger() takes 1 positional argument"
+uvicorn[standard]==0.54.0
+gunicorn==27.0.1
+SQLAlchemy==2.1.9
+psycopg[binary]==3.3.9
+pydantic==2.13.5
+pydantic-settings==2.16.4
+email-validator==2.4.0
+python-multipart==0.0.32
+PyJWT==2.15.0
+bcrypt==5.1.0
+Pillow==13.0.0

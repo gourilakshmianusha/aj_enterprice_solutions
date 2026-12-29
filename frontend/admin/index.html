@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Admin | AJ Enterprise Solutions</title>
+<link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="/admin/admin.css">
+<script src="/admin/admin.js" defer></script>
+</head>
+<body>
+<!-- Login -->
+<section id="login-view" class="login" hidden>
+  <form id="login-form" class="login-card" novalidate>
+    <img src="/assets/img/logo.webp" alt="AJ Enterprise Solutions" class="login-logo">
+    <h1>Administrator login</h1>
+    <label>Username<input name="username" autocomplete="username" required autofocus></label>
+    <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
+    <button class="btn primary" type="submit">Sign in</button>
+    <div class="msg" id="login-msg" role="alert"></div>
+    <a href="/" class="back">← Back to website</a>
+  </form>
+</section>
+
+<!-- App -->
+<div id="app" class="app" hidden>
+  <aside class="side" id="side">
+    <a href="#/dashboard" class="brand"><img src="/assets/img/favicon.png" alt=""><span>AJES Admin</span></a>
+    <nav id="side-nav"></nav>
+    <a class="side-foot" href="/" target="_blank" rel="noopener">View website ↗</a>
+  </aside>
+  <div class="main">
+    <header class="top">
+      <button class="icon-btn" id="menu-btn" aria-label="Menu">☰</button>
+      <h1 id="page-title">Dashboard</h1>
+      <div class="user">
+        <span id="user-name"></span>
+        <button class="btn ghost sm" id="pw-btn">Change password</button>
+        <button class="btn ghost sm" id="logout-btn">Sign out</button>
+      </div>
+    </header>
+    <main id="view" class="view"></main>
+  </div>
+</div>
+
+<!-- Drawer & modal containers -->
+<div id="overlay" class="overlay" hidden></div>
+<aside id="drawer" class="drawer" hidden></aside>
+<div id="modal" class="modal" hidden></div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
